@@ -1,26 +1,26 @@
-# Plan: 60 core days + optional 5
+# Plan: 60 core days + five optional days
 
-At 2 hours/day (35m reading +75m coding/review +10m progress), 60 core days are **120 study hours** / 12 weeks at 5 days per week. Optional Spring AI POC is another five days/10 hours. Estimates do not guarantee a production platform.
+At two hours per day (35 minutes reading + 75 minutes implementation/review + 10 minutes progress), 60 core days equal **120 study hours**, or 12 weeks at five days per week. Optional Spring AI POC is another five days/10 hours. This is a learning and pilot plan, not a production-delivery guarantee.
 
 | Week | Focus | Milestone |
 |---|---|---|
-| 1 | Agent alapok | Order Service és első ismételhető audit |
-| 2 | Deterministic governance | ArchUnit + szabályalapú quality gate |
-| 3 | Integration testing | Független PostgreSQL/API integrációs tesztek |
-| 4 | Contract és E2E | Payment Service + Portal + contract/E2E |
-| 5 | Performance | N+1 / query plan / k6 baseline |
-| 6 | Security és sandbox | Trust boundary + izolált worker |
-| 7 | Tool calling | Allowlist + structured tool adapter |
-| 8 | Harness és állapot | Checkpoint + evidence index + recovery |
-| 9 | Evaluation | Gold set + háromszori benchmark |
-| 10 | CI és observability | CI + trace + audit report |
-| 11 | Orchestration és MCP | MCP/multi-agent bevezetési döntés (nem MVP dependency) |
-| 12 | Pilot és átadás | Új supplier onboarding és go/no-go |
+| 1 | Agent fundamentals | Order Service and the first reproducible audit |
+| 2 | Deterministic governance | ArchUnit and a policy-based quality gate |
+| 3 | Integration testing | Independent PostgreSQL and API integration tests |
+| 4 | Contract and E2E testing | Payment Service, Portal, contract and E2E coverage |
+| 5 | Performance | N+1 analysis, query plans and k6 baseline |
+| 6 | Security and sandbox | Explicit trust boundaries and isolated workers |
+| 7 | Tool calling | Allowlisted tools and structured output |
+| 8 | Harness and state management | Checkpoints, evidence index and recovery |
+| 9 | Agent evaluation | Gold set and three-trial benchmark |
+| 10 | CI and observability | CI, traces and audit reporting |
+| 11 | Orchestration and MCP | Evidence-based decision to defer or introduce MCP |
+| 12 | Pilot and handover | New supplier onboarding and go/no-go decision |
 
-## Layers
+## Architecture
 
 Supplier source at pinned commit → read-only checkout → **isolated** deterministic testing → AI QA harness investigation → evidence store → policy-based PASS/FAIL/MANUAL REVIEW → independent report → human approval.
 
 ## Rules
 
-Day's Definition of Done gates the next task. The first six weeks may exercise only generated/trusted synthetic fixture apps until sandbox isolation is verified. Once dealing with external supplier code, require true sandbox isolation from the outset. No automatic push or merge.
+Each day's Definition of Done gates the next task. The first six weeks may exercise only generated/trusted synthetic fixture apps until sandbox isolation is verified. For real external supplier code, require genuine sandbox isolation from the outset. Do not push or merge automatically. Keep faulty/clean benchmark ground truth inaccessible to the QA agent. Treat MCP, RAG and multi-agent orchestration as optional future choices.
