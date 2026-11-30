@@ -1,24 +1,24 @@
-# Day 62 – Structured Output (OPTIONAL Spring AI)
+# Day 62 – Structured Output (OPTIONAL Spring AI POC)
 
-**Outside the 120-hour core MVP** (+2 hours). Neither MCP nor RAG is required.
+**Optional extension:** This day is outside the mandatory 120-hour MVP. It adds 2 hours and does not require MCP, RAG, embeddings or a vector database.
 
-## 35 perc reading
+## 35 minutes of focused reading
 
-- [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/api/structured-output.html) — Structured Output: 35 perc Java DTO, schema, limitations.
+- **DEEP · 35 min** — [Structured Output](https://docs.spring.io/spring-ai/reference/api/structured-output.html): Typed AuditFinding DTO, JSON schema constraints and validation limitations.
 
-## 75 perc implementation
+## 75 minutes of implementation
 
-AuditFinding DTO plus independent evidence validation. Use a Spring Boot service separate from the supplier code. Validate current framework compatibility. Restrict all tools to allowlisted isolated worker adapters.
+Implement an AuditFinding DTO, parse model output and independently validate cited evidence. Use a separate Spring Boot QA service, not a supplier repository. Check current framework versions and model compatibility. Restrict tool execution to approved isolated workers.
 
-## 10 perc progress; DoD
+## 10 minutes for progress and Definition of Done
 
-Invalid schema and evidence rejected. Record actual results, commit and evidence; update progress.md.
+Invalid structured responses and missing/nonexistent evidence are rejected. Record actual commands, test results and evidence in `progress.md`.
 
-## Codex prompt
+## Copy-ready daily Codex prompt
 
 ```text
 Read AGENTS.md, GOALS.md, PLANS.md, progress.md and roadmap/day-62.md.
-Implement only this optional Spring AI proof of concept: AuditFinding DTO plus independent evidence validation.
-Use synthetic data and isolate tool execution. Test what can really be tested.
-Do not push or merge without human approval. Log evidence and STOP.
+Implement only this optional Spring AI proof of concept: Implement an AuditFinding DTO, parse model output and independently validate cited evidence.
+Use synthetic data and least privilege; isolate all tool execution. Verify compatibility, run real tests when possible and report limitations accurately.
+Update progress.md and stop before pushing or merging for human approval.
 ```
