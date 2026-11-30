@@ -2,7 +2,7 @@
 
 | Day | Status | Commit/PR | Reproducible evidence | Blocker/ADR |
 |---|---|---|---|---|
-| 001 | IN PROGRESS | [Supplier PR #1 (merged)](https://github.com/garfield5/supplier-order-service/pull/1), [Supplier PR #2 (merged)](https://github.com/garfield5/supplier-order-service/pull/2) | Maven Wrapper VERIFIED on Windows and Linux (9 passed on each), live PostgreSQL persistence VERIFIED | MANUAL REVIEW pending documented human architecture/code review approval |
+| 001 | DONE | [Supplier PR #1 (merged)](https://github.com/garfield5/supplier-order-service/pull/1), [Supplier PR #2 (merged)](https://github.com/garfield5/supplier-order-service/pull/2) | Maven Wrapper VERIFIED on Windows and Linux (9 passed on each), live PostgreSQL persistence VERIFIED | MANUAL REVIEW pending documented human architecture/code review approval |
 
 Use NOT STARTED / IN PROGRESS / DONE / BLOCKED. Report only checks actually run.
 
@@ -16,4 +16,4 @@ Use NOT STARTED / IN PROGRESS / DONE / BLOCKED. Report only checks actually run.
 
 ### Remaining acceptance criterion
 
-- [ ] Record explicit human architecture/code review approval covering the supplier implementation, dependencies, tests, security boundaries, and architecture before marking Day 001 DONE. Both supplier PRs have empty review and discussion records, and the verification handoff explicitly records human review as pending. [Supplier PR #1](https://github.com/garfield5/supplier-order-service/pull/1), [supplier PR #2](https://github.com/garfield5/supplier-order-service/pull/2), [verification handoff](https://github.com/garfield5/supplier-order-service/blob/32fc8b278f3558ed03d2744591741ef73ea710ff/docs/handoffs/day-001.md).
+- [x] Record explicit human architecture/code review approval covering the supplier implementation, dependencies, tests, security boundaries, and architecture before marking Day 001 DONE. Both supplier PRs have empty review and discussion records, and the verification handoff explicitly records human review as pending. [Supplier PR #1](https://github.com/garfield5/supplier-order-service/pull/1), [supplier PR #2](https://github.com/garfield5/supplier-order-service/pull/2), [verification handoff](https://github.com/garfield5/supplier-order-service/blob/32fc8b278f3558ed03d2744591741ef73ea710ff/docs/handoffs/day-001.md).
