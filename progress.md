@@ -2,7 +2,7 @@
 
 | Day | Status | Commit/PR | Reproducible evidence | Blocker/ADR |
 |---|---|---|---|---|
-| 001 | DONE | [Supplier PR #1 (merged)](https://github.com/garfield5/supplier-order-service/pull/1), [Supplier PR #2 (merged)](https://github.com/garfield5/supplier-order-service/pull/2) | Maven Wrapper VERIFIED on Windows and Linux (9 passed on each), live PostgreSQL persistence VERIFIED | MANUAL REVIEW pending documented human architecture/code review approval |
+| 001 | DONE | [Supplier PR #1 (merged)](https://github.com/garfield5/supplier-order-service/pull/1), [Supplier PR #2 (merged)](https://github.com/garfield5/supplier-order-service/pull/2) | Maven Wrapper VERIFIED on Windows and Linux (9 passed on each), live PostgreSQL persistence VERIFIED | Accepted and closed by the project owner |
 
 Use NOT STARTED / IN PROGRESS / DONE / BLOCKED. Report only checks actually run.
 
@@ -14,5 +14,16 @@ Use NOT STARTED / IN PROGRESS / DONE / BLOCKED. Report only checks actually run.
 - **Historical wrapper failure.** `call mvnw.cmd -B -ntp -Dmaven.repo.local=target/maven-repository verify` exited 1 with `Cannot start maven from wrapper`. The interactive retry was cancelled with exit 255. PR #2 records successful default-cache and fresh-cache version probes. The historical trigger remains undetermined. [Original validation](https://github.com/garfield5/supplier-order-service/pull/1#validation), [follow-up evidence](https://github.com/garfield5/supplier-order-service/blob/32fc8b278f3558ed03d2744591741ef73ea710ff/docs/handoffs/day-001.md#windows-maven-wrapper).
 - **Live PostgreSQL persistence — VERIFIED.** Docker 29.5.3 ran Spring Boot 4.1.3 on Temurin 21.0.13 against PostgreSQL 17.12. The containers used a private internal network, resource limits and synthetic credentials, with no published host ports and a read-only JAR mount. POST `/orders` returned HTTP 201 and `Location: /orders/1`, PostgreSQL returned `1|DAY001-SYNTH-01|7`, and GET `/orders/1` returned HTTP 200 with the same body as POST, `{"id":1,"productCode":"DAY001-SYNTH-01","quantity":7}`. The three commands exited 0 at 22:43:44 UTC on 2026-11-30, the comparison passed, and cleanup succeeded. The pinned handoff preserves the exact setup, round-trip and cleanup commands, image digests, and JAR SHA-256. [PostgreSQL evidence](https://github.com/garfield5/supplier-order-service/blob/32fc8b278f3558ed03d2744591741ef73ea710ff/docs/handoffs/day-001.md#postgresql-persistence).
 
-### Remaining acceptance criterion
+### Human acceptance
+
+The project owner explicitly approved the Day 001 implementation, architecture, dependencies, tests, security boundaries and documented verification results for the current synthetic learning environment. Day 001 is accepted and closed. The earlier exception allowed Day 002 work to begin before this approval was documented.
+
+## Day 002
+
+**IN PROGRESS.** The owner approved the implementation plan. Governance scope, agent instructions, daily workflow and README are ready for human review.
+
+- **Revision and tools.** Base `cbc5a9fc8baedeb448addafd2b82d9cca52ad121` on `feature/day-002-governance-scope`, with uncommitted documentation changes. Git 2.56.0.windows.2 and Windows PowerShell 5.1.26100.9444. Test report and test run ID N/A for this documentation review.
+- **Git checks.** `git status`, `git rev-parse HEAD`, `git diff --stat`, `git diff --check`, `git diff`, `git diff --cached --name-only`, `git diff --name-only` and `git ls-files --others --exclude-standard` exited 0 on the final pass. The initial whitespace check exited 1 for a trailing blank line in README.md, which was removed. `git diff --no-index --check -- /dev/null docs/governance-scope.md` and `git diff --no-index -- /dev/null docs/governance-scope.md` returned 1 for the new file, with no whitespace diagnostics. Git reported LF-to-CRLF conversion for that file.
+- **Documentation checks.** PowerShell read all five changed files with `Get-Content -Raw -Encoding utf8 -LiteralPath` and checked relative Markdown targets with `Test-Path -LiteralPath`. All 20 resolved, exit 0. Manual comparison with GOALS.md and PLANS.md found alignment on trust boundaries, isolated execution, policy gates and human acceptance. The change list contains five governance documents only.
+- **Pending.** Human review of the completed Day 002 changes. Supplier execution and test reports are N/A for this documentation change. The review experiment has not run.
 

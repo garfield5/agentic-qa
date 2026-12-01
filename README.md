@@ -6,15 +6,16 @@ Independent supplier software quality and architecture assurance. **Learning boo
 
 1. Read [GOALS.md](GOALS.md), [AGENTS.md](AGENTS.md), [PLANS.md](PLANS.md).
 2. Follow [65 daily Markdown tasks](roadmap/README.md): 60 core days + five **optional** Spring AI days. Each day: **35 min reading, 75 min implementation and review, 10 min notes**.
-3. After bootstrap PR review, start [Day 001](roadmap/day-001.md). Create the supplier app in a **separate GitHub repository**, not in this governance repository.
-4. Log actual test results in [progress.md](progress.md).
+3. Read the [governance scope](docs/governance-scope.md) and [target architecture](docs/architecture.md). Use the [daily workflow](docs/codex-workflow.md) for the assigned day.
+4. Record actual validation results and human review status in [progress.md](progress.md).
 
-## Planned independent repositories
+## Repositories
 
 - `agentic-qa` (this repository): governance, policies, independent tests, evals, evidence and roadmap.
-- `supplier-order-service`: clean/faulty Java Spring Boot order and inventory lab.
+- [`supplier-order-service`](https://github.com/garfield5/supplier-order-service): existing Java Spring Boot Order Service for the synthetic lab.
+
+### Planned repositories
+
 - `supplier-payment-service`: contract, timeout and idempotency lab.
 - `supplier-portal`: minimum UI for Playwright E2E.
 - `spring-ai-qa-service`: **optional** custom Java agent POC.
-
-The latter four are **planned**, not assumed to exist. Keep supplier code/read access separate from independent QA governance. No production data or secrets, no unisolated execution of untrusted code. MCP and RAG are **not prerequisites**.
