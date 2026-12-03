@@ -3,6 +3,7 @@
 | Day | Status | Commit/PR | Reproducible evidence | Blocker/ADR |
 |---|---|---|---|---|
 | 001 | DONE | [Supplier PR #1 (merged)](https://github.com/garfield5/supplier-order-service/pull/1), [Supplier PR #2 (merged)](https://github.com/garfield5/supplier-order-service/pull/2) | Maven Wrapper VERIFIED on Windows and Linux (9 passed on each), live PostgreSQL persistence VERIFIED | Accepted and closed by the project owner |
+| 002 | DONE | [Governance PR #4 (merged)](https://github.com/garfield5/agentic-qa/pull/4) | Governance docs validated and review experiment completed | Supplier fix validation tracked below |
 
 Use NOT STARTED / IN PROGRESS / DONE / BLOCKED. Report only checks actually run.
 
@@ -20,10 +21,12 @@ The project owner explicitly approved the Day 001 implementation, architecture, 
 
 ## Day 002
 
-**IN PROGRESS.** The owner approved the implementation plan. Governance scope, agent instructions, daily workflow and README are ready for human review.
+**DONE.** Governance scope, agent instructions, daily workflow and README were reviewed and merged in `cfa277c3be6640de68448181b10adc3bac837d64`.
 
 - **Revision and tools.** Base `cbc5a9fc8baedeb448addafd2b82d9cca52ad121` on `feature/day-002-governance-scope`, with uncommitted documentation changes. Git 2.56.0.windows.2 and Windows PowerShell 5.1.26100.9444. Test report and test run ID N/A for this documentation review.
 - **Git checks.** `git status`, `git rev-parse HEAD`, `git diff --stat`, `git diff --check`, `git diff`, `git diff --cached --name-only`, `git diff --name-only` and `git ls-files --others --exclude-standard` exited 0 on the final pass. The initial whitespace check exited 1 for a trailing blank line in README.md, which was removed. `git diff --no-index --check -- /dev/null docs/governance-scope.md` and `git diff --no-index -- /dev/null docs/governance-scope.md` returned 1 for the new file, with no whitespace diagnostics. Git reported LF-to-CRLF conversion for that file.
 - **Documentation checks.** PowerShell read all five changed files with `Get-Content -Raw -Encoding utf8 -LiteralPath` and checked relative Markdown targets with `Test-Path -LiteralPath`. All 20 resolved, exit 0. Manual comparison with GOALS.md and PLANS.md found alignment on trust boundaries, isolated execution, policy gates and human acceptance. The change list contains five governance documents only.
-- **Pending.** Human review of the completed Day 002 changes. Supplier execution and test reports are N/A for this documentation change. The review experiment has not run.
+- **Traditional vs. Governed Codex.** The traditional static review flagged that a product code containing NUL could reach PostgreSQL. The governed follow-up applied pinned-source review and checked regression assertions and runtime evidence before recommending acceptance.
+- **Defect reproduced.** The supplier's PostgreSQL-backed regression got HTTP 500 where it expected 400, with SQLSTATE `22021` and an unchanged order count. [Supplier reproduction](https://github.com/garfield5/supplier-order-service/pull/3#regression-and-verification)
+- **Supplier fix — MANUAL REVIEW.** Source review of `d6849d83d5b8f48623f36b03f3d4559542d42386` verified the NUL-only validation and the HTTP 400 and unchanged row-count assertions. Supplier reports for `mvnw.cmd -B -ntp clean verify` show 9 unit and 8 PostgreSQL integration cases passed, including the NUL regression and valid-order round trip. The local Docker Desktop reports predate the commit. Exact-commit validation in an authorized isolated worker remains pending, and the buyer rerun was NOT RUN. [Supplier fix and test evidence](https://github.com/garfield5/supplier-order-service/pull/3)
 
