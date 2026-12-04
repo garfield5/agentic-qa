@@ -12,3 +12,6 @@ flowchart TB
 ```
 
 Order Service, Payment Service and Portal live in **independent supplier repos**. This governance repository must not contain hidden fault ground truth accessible to its QA agent. See [PLANS.md](../PLANS.md).
+## Progressive architecture intelligence
+
+The core roadmap tracks [evidence-backed architecture inventory](architecture-inventory.md), [requirements/policies/tests/findings traceability](traceability.md) and a [read-only architecture-review skill](../.agents/skills/architecture-review/SKILL.md). The optional Days 66–85 extend these into C4/HLD/ADR, SPEC-driven assessment, and synthetic distributed-system reviews. No unverified topology is silently treated as fact.
