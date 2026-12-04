@@ -1,6 +1,8 @@
-# 65-day Agentic QA learning roadmap
+# 85-day Agentic QA learning roadmap
 
-Days 1–60: **12 weeks × five days × two hours = 120 hours**. Days 61–65: **optional +10 hours** of Spring AI experimentation. MCP, RAG and multi-agent orchestration are not prerequisites.
+Days 1–60: **12 weeks × five days × two hours = 120 hours**. Days 61–65: **optional +10 hours** of Spring AI experimentation. Days 66–85: **optional +40 hours** of Architecture Intelligence (an independent extension; Spring AI is not a prerequisite). MCP, RAG and multi-agent orchestration are not prerequisites.
+
+**Cross-cutting core tracks:** [architecture inventory](../docs/architecture-inventory.md) (Days 003/006/016/056), [SPEC → Policy → Test → Finding traceability](../docs/traceability.md) (Days 004/020/032/057), and [read-only architecture review skill](../.agents/skills/architecture-review/SKILL.md) (Days 037/041/056). These fit within the original time budget.
 
 **Daily time budget:** 35 minutes of focused reading, 75 minutes of coding/review and 10 minutes of evidence logging. Every day has source links, reading depth, implementation objective, Definition of Done and a Codex prompt. Do not read every linked subpage.
 
@@ -69,3 +71,24 @@ Days 1–60: **12 weeks × five days × two hours = 120 hours**. Days 61–65: *
 - [Day 63 – Tool Calling and Custom Java Tools (optional Spring AI)](day-63.md)
 - [Day 64 – Advisors and Context Engineering (optional Spring AI)](day-64.md)
 - [Day 65 – Evaluation, Observability and Architecture Decision (optional Spring AI)](day-65.md)
+
+- [Day 66 – Inventory schema and provenance (optional Architecture Intelligence)](day-66.md)
+- [Day 67 – Read-only Java service discovery (optional Architecture Intelligence)](day-67.md)
+- [Day 68 – REST and event contract inventory (optional Architecture Intelligence)](day-68.md)
+- [Day 69 – C4 System Context and Container views (optional Architecture Intelligence)](day-69.md)
+- [Day 70 – Architecture discovery reproducibility gate (optional Architecture Intelligence)](day-70.md)
+- [Day 71 – Review skill input/output contract (optional Architecture Intelligence)](day-71.md)
+- [Day 72 – Architecture boundary skill (optional Architecture Intelligence)](day-72.md)
+- [Day 73 – Integration review skill (optional Architecture Intelligence)](day-73.md)
+- [Day 74 – HLD/C4/ADR generation skill (optional Architecture Intelligence)](day-74.md)
+- [Day 75 – Skill evaluation and handoff (optional Architecture Intelligence)](day-75.md)
+- [Day 76 – SPEC template and requirements provenance (optional Architecture Intelligence)](day-76.md)
+- [Day 77 – Alternatives before implementation (optional Architecture Intelligence)](day-77.md)
+- [Day 78 – SPEC to policy rules (optional Architecture Intelligence)](day-78.md)
+- [Day 79 – SPEC to independent tests (optional Architecture Intelligence)](day-79.md)
+- [Day 80 – SPEC traceability quality gate (optional Architecture Intelligence)](day-80.md)
+- [Day 81 – Messaging fixture and risks (optional Architecture Intelligence)](day-81.md)
+- [Day 82 – Idempotency, retry and replay checks (optional Architecture Intelligence)](day-82.md)
+- [Day 83 – Messaging architecture review (optional Architecture Intelligence)](day-83.md)
+- [Day 84 – Kubernetes and capacity review (optional Architecture Intelligence)](day-84.md)
+- [Day 85 – Integrated architecture intelligence pilot (optional Architecture Intelligence)](day-85.md)
